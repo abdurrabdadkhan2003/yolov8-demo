@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>YOLOv8 Object Detection Demo</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>YOLOv8 Object Detection Demo</h1>
+    <form method="POST" enctype="multipart/form-data">
+        <input type="file" name="image" accept="image/*" required>
+        <button type="submit">Run Detection</button>
+    </form>
+    {% if result_img %}
+        <h2>Detected Result:</h2>
+        <img src="{{ url_for('outputs', filename=result_img) }}" style="max-width: 700px;">
+    {% endif %}
+</body>
+</html>
